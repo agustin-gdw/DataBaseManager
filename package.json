@@ -1,0 +1,51 @@
+{
+  "name": "mysql-desktop-manager",
+  "version": "1.0.0",
+  "description": "MySQL Desktop Manager - Gestiona y consulta bases de datos MySQL",
+  "main": "electron/main.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "concurrently \"npm run react-start\" \"wait-on http://localhost:3000 && electron .\"",
+    "react-start": "cross-env BROWSER=none react-scripts start",
+    "build": "cross-env DISABLE_ESLINT_PLUGIN=true react-scripts build && electron-builder --config electron-builder.json",
+    "build:portable": "cross-env DISABLE_ESLINT_PLUGIN=true react-scripts build && electron-builder --config electron-builder.json --dir",
+    "build:electron": "electron-builder --config electron-builder.json",
+    "electron": "electron .",
+    "dev": "concurrently \"cross-env BROWSER=none react-scripts start\" \"wait-on http://localhost:3000 && electron .\"",
+    "release": "cross-env DISABLE_ESLINT_PLUGIN=true react-scripts build && electron-builder --config electron-builder.json --publish always"
+  },
+  "dependencies": {
+    "@codemirror/lang-sql": "^6.6.0",
+    "@codemirror/state": "^6.3.3",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "@codemirror/view": "^6.22.0",
+    "@neondatabase/serverless": "^1.1.0",
+    "@uiw/react-codemirror": "^4.21.21",
+    "bcryptjs": "^3.0.3",
+    "electron-updater": "^6.8.3",
+    "lucide-react": "^0.294.0",
+    "mysql2": "^3.6.5",
+    "pg": "^8.21.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "react-scripts": "5.0.1",
+    "wait-on": "^7.2.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "appId": "com.rython.database-manager",
+  "productName": "DataBase Manager",
+  "copyright": "Copyright © 2026 Rython Technologies",
+  "asar": true,
+  "files": [
+    "build/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "directories": {
+    "buildResources": "public",
+    "output": "dist"
+  },
+  "extraMetadata": {
+    "main": "electron/main.js"
+  },
+  "publish": {
+    "provider": "github",
+    "owner": "agustin-gdw",
+    "repo": "DataBaseManager"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "public/icon.png",
+    "sign": null
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "DataBase Manager"
+  }
+}

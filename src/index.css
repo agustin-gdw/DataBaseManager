@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Dark theme (default) ─────────────────────────────────────────────────── */
+:root, [data-theme="dark"] {
+  --bg-base:        #0f1117;
+  --bg-panel:       #161920;
+  --bg-sidebar:     #13151c;
+  --bg-card:        #1c1f2e;
+  --bg-hover:       #1e2235;
+  --bg-active:      #252a3d;
+  --bg-input:       #1a1d2e;
+  --border:         #252840;
+  --border-light:   #2e3250;
+  --text-primary:   #e8eaf6;
+  --text-secondary: #8b90ab;
+  --text-muted:     #565b78;
+  --accent:         #6c8bef;
+  --accent-hover:   #5a7be0;
+  --accent-dim:     rgba(108,139,239,0.15);
+  --green:          #4ade80;
+  --green-dim:      rgba(74,222,128,0.15);
+  --red:            #f87171;
+  --red-dim:        rgba(248,113,113,0.15);
+  --yellow:         #fbbf24;
+  --yellow-dim:     rgba(251,191,36,0.15);
+  --purple:         #a78bfa;
+  --cyan:           #22d3ee;
+  --shadow:         0 4px 24px rgba(0,0,0,0.45);
+  --shadow-sm:      0 2px 8px rgba(0,0,0,0.35);
+  --titlebar-bg:    #0d0f18;
+  --editor-bg:      #1e2030;
+  --scrollbar-track: #1a1d27;
+  --scrollbar-thumb: #3a3f52;
+  --scrollbar-hover: #4e5470;
+  --modal-overlay:  rgba(0,0,0,0.72);
+  --dot-color:      rgba(255,255,255,0.04);
+}
+
+/* ── Light theme ──────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg-base:        #f0f2f8;
+  --bg-panel:       #f7f8fc;
+  --bg-sidebar:     #eceef5;
+  --bg-card:        #ffffff;
+  --bg-hover:       #e8eaf4;
+  --bg-active:      #dde0f0;
+  --bg-input:       #ffffff;
+  --border:         #d4d8ec;
+  --border-light:   #c0c5df;
+  --text-primary:   #1a1d2e;
+  --text-secondary: #4a4f6a;
+  --text-muted:     #8890b0;
+  --accent:         #4d6fd6;
+  --accent-hover:   #3d5fc6;
+  --accent-dim:     rgba(77,111,214,0.12);
+  --green:          #16a34a;
+  --green-dim:      rgba(22,163,74,0.12);
+  --red:            #dc2626;
+  --red-dim:        rgba(220,38,38,0.1);
+  --yellow:         #d97706;
+  --yellow-dim:     rgba(217,119,6,0.12);
+  --purple:         #7c3aed;
+  --cyan:           #0891b2;
+  --shadow:         0 4px 24px rgba(0,0,0,0.12);
+  --shadow-sm:      0 2px 8px rgba(0,0,0,0.08);
+  --titlebar-bg:    #e4e7f4;
+  --editor-bg:      #f8f9fd;
+  --scrollbar-track: #e8eaf4;
+  --scrollbar-thumb: #c0c5df;
+  --scrollbar-hover: #a0a8cc;
+  --modal-overlay:  rgba(15,17,35,0.5);
+  --dot-color:      rgba(0,0,0,0.04);
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+input, textarea, select { font-family: 'JetBrains Mono', monospace; outline: none; border: none; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Scrollbar */
+* { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
+@keyframes spin         { to { transform: rotate(360deg); } }
+@keyframes fadeIn       { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInScale  { from { opacity: 0; transform: scale(0.96) translateY(4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInLeft  { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInUp    { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideDown    { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 2000px; } }
+@keyframes pulse        { 0%,100% { opacity:1; } 50% { opacity:.5; } }
+@keyframes shimmer      { from { background-position: -400px 0; } to { background-position: 400px 0; } }
+@keyframes tabIn        { from { opacity: 0; transform: translateY(-4px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes resultIn     { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastIn      { from { opacity: 0; transform: translateX(60px) scale(0.95); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes toastOut     { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(60px); } }
+
+.animate-spin       { animation: spin 0.8s linear infinite; }
+.animate-fade       { animation: fadeIn 0.2s ease forwards; }
+.animate-fade-scale { animation: fadeInScale 0.22s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate-slide-right{ animation: slideInRight 0.22s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate-slide-left { animation: slideInLeft 0.22s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate-slide-up   { animation: slideInUp 0.2s ease forwards; }
+.animate-pulse      { animation: pulse 1.5s ease infinite; }
+.animate-tab        { animation: tabIn 0.18s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate-result     { animation: resultIn 0.24s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+/* Smooth theme transitions for all themed elements */
+div, span, button, input, textarea, table, td, th, tr, header, nav, aside, section, article, main {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Skeleton shimmer for loading states */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-hover) 50%, var(--bg-card) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 4px;
+}
+
+/* ── Light theme CodeMirror overrides ─────────────────────────────────────── */
+[data-theme="light"] .cm-editor {
+  background: #f8f9fd !important;
+}
+[data-theme="light"] .cm-gutters {
+  background: #eef0f8 !important;
+  border-right: 1px solid #d4d8ec !important;
+  color: #9098b8 !important;
+}
+[data-theme="light"] .cm-content { color: #1a1d2e !important; }
+[data-theme="light"] .cm-activeLine { background: rgba(77,111,214,0.06) !important; }
+[data-theme="light"] .cm-activeLineGutter { background: rgba(77,111,214,0.08) !important; }
+[data-theme="light"] .ͼb { color: #4d6fd6 !important; }  /* keywords */
+[data-theme="light"] .ͼd { color: #16a34a !important; }  /* strings */
+[data-theme="light"] .ͼe { color: #d97706 !important; }  /* numbers */
