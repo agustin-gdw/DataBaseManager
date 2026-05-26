@@ -3,3 +3,4 @@ node_modules/
 build/
 dist/
 *.log
+electron/db-config.js

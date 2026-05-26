@@ -5,6 +5,7 @@
 
 const { Pool, neonConfig } = require('@neondatabase/serverless');
 const ws = require('ws');
+const { connectionString } = require('./db-config');
 neonConfig.webSocketConstructor = ws;
 const bcrypt   = require('bcryptjs');
 const crypto   = require('crypto');
@@ -52,7 +53,7 @@ async function initDb() {
   ENC_KEY = getEncKey();
 
   pool = new Pool({
-    connectionString: 'postgresql://neondb_owner:npg_MCdFs1gwxfu3@ep-summer-voice-ac4o90zr.sa-east-1.aws.neon.tech/neondb?sslmode=require',
+    connectionString,
     max: 5,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 10000,

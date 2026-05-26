@@ -6,7 +6,14 @@
   "files": [
     "build/**/*",
     "electron/**/*",
+    "!electron/db-config.js",
     "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "electron/db-config.js",
+      "to": "app/electron/db-config.js"
+    }
   ],
   "directories": {
     "buildResources": "public",
